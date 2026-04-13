@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Results Preview — All 4 Profiles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --c-red:#d4232a;
+  --c-red-hover:#b81e24;
+  --c-black:#1a1a1a;
+  --c-dark:#2d2d2d;
+  --c-gray:#666;
+  --c-light-gray:#f5f5f5;
+  --c-border:#e8e8e8;
+  --c-white:#fff;
+  --font-sans:'Inter',system-ui,-apple-system,sans-serif;
+  --font-serif:'Lora',Georgia,serif;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-sans);
+  color:var(--c-black);
+  background:var(--c-light-gray);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  padding:40px 24px;
+}
+
+.preview-header{
+  text-align:center;
+  max-width:800px;
+  margin:0 auto 48px;
+}
+.preview-header__badge{
+  display:inline-block;
+  background:var(--c-red);
+  color:var(--c-white);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  padding:5px 16px;
+  border-radius:100px;
+  margin-bottom:16px;
+}
+.preview-header__title{
+  font-size:clamp(28px,4vw,42px);
+  font-weight:800;
+  line-height:1.1;
+  letter-spacing:-.02em;
+  margin-bottom:12px;
+}
+.preview-header__sub{
+  font-family:var(--font-serif);
+  font-size:17px;
+  color:var(--c-gray);
+  line-height:1.6;
+}
+
+.preview-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:32px;
+  max-width:1400px;
+  margin:0 auto;
+}
+
+.result-card{
+  background:var(--c-white);
+  border-radius:16px;
+  padding:40px 32px;
+  box-shadow:0 4px 24px rgba(0,0,0,.06),0 1px 4px rgba(0,0,0,.04);
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;
+}
+.result-card__range-label{
+  position:absolute;
+  top:16px;
+  right:16px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--c-gray);
+  background:var(--c-light-gray);
+  padding:4px 12px;
+  border-radius:100px;
+}
+.result-card__emoji{
+  font-size:56px;
+  margin-bottom:12px;
+  line-height:1;
+}
+.result-card__badge{
+  display:inline-block;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:4px 14px;
+  border-radius:100px;
+  margin:0 auto 12px;
+}
+.result-card__name{
+  font-size:28px;
+  font-weight:800;
+  line-height:1.1;
+  letter-spacing:-.02em;
+  margin-bottom:12px;
+}
+.result-card__score{
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:2px;
+  margin-bottom:20px;
+}
+.result-card__score-num{
+  font-size:42px;
+  font-weight:800;
+  color:var(--c-black);
+  line-height:1;
+}
+.result-card__score-max{
+  font-size:18px;
+  font-weight:600;
+  color:var(--c-gray);
+}
+.result-card__desc{
+  font-family:var(--font-serif);
+  font-size:15px;
+  line-height:1.7;
+  color:var(--c-gray);
+  margin-bottom:24px;
+  flex:1;
+}
+.result-card__email-note{
+  font-size:13px;
+  color:var(--c-dark);
+  background:var(--c-light-gray);
+  padding:12px 16px;
+  border-radius:10px;
+  margin-bottom:16px;
+}
+.result-card__btn{
+  display:inline-block;
+  background:transparent;
+  color:var(--c-gray);
+  font-family:var(--font-sans);
+  font-size:14px;
+  font-weight:600;
+  padding:10px 24px;
+  border:2px solid var(--c-border);
+  border-radius:8px;
+  cursor:default;
+}
+
+.preview-note{
+  text-align:center;
+  max-width:600px;
+  margin:48px auto 0;
+  padding:24px;
+  background:var(--c-white);
+  border-radius:12px;
+  border-left:4px solid var(--c-red);
+}
+.preview-note__title{
+  font-size:15px;
+  font-weight:700;
+  margin-bottom:6px;
+}
+.preview-note__text{
+  font-size:14px;
+  color:var(--c-gray);
+  line-height:1.6;
+}
+
+@media(max-width:700px){
+  .preview-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="preview-header">
+  <span class="preview-header__badge">Result Page Preview</span>
+  <h1 class="preview-header__title">What users see after completing the quiz</h1>
+  <p class="preview-header__sub">Each profile is shown based on the user's total score (9&ndash;36 points). Below are all 4 possible result screens exactly as they appear.</p>
+</div>
+
+<div class="preview-grid">
+
+  <!-- AI Curious -->
+  <div class="result-card">
+    <span class="result-card__range-label">Score 9&ndash;15</span>
+    <span class="result-card__emoji">&#127793;</span>
+    <span class="result-card__badge" style="background:rgba(26,26,26,.08);border:1px solid rgba(26,26,26,.15);color:#1a1a1a">Your AI Profile</span>
+    <h2 class="result-card__name" style="color:#1a1a1a">AI Curious</h2>
+    <div class="result-card__score">
+      <span class="result-card__score-num">12</span>
+      <span class="result-card__score-max">/36</span>
+    </div>
+    <p class="result-card__desc">You&apos;re at the starting line &mdash; and that&apos;s completely fine. The most important step is the first one, and you&apos;re already here. We&apos;ll show you exactly where to begin, what tools to try first, and how to build a habit that actually sticks.</p>
+    <div class="result-card__email-note">&#128231; Check your inbox at <strong>user@example.com</strong> for personalized next steps and recommendations.</div>
+    <span class="result-card__btn">&#8634; Retake Quiz</span>
+  </div>
+
+  <!-- AI Explorer -->
+  <div class="result-card">
+    <span class="result-card__range-label">Score 16&ndash;22</span>
+    <span class="result-card__emoji">&#128269;</span>
+    <span class="result-card__badge" style="background:rgba(26,26,26,.08);border:1px solid rgba(26,26,26,.15);color:#1a1a1a">Your AI Profile</span>
+    <h2 class="result-card__name" style="color:#1a1a1a">AI Explorer</h2>
+    <div class="result-card__score">
+      <span class="result-card__score-num">19</span>
+      <span class="result-card__score-max">/36</span>
+    </div>
+    <p class="result-card__desc">You&apos;ve taken the first steps, but the results feel unpredictable. That&apos;s not a you problem &mdash; it&apos;s a system problem. With the right framework and real-world examples, you&apos;ll start getting consistent results that actually save you time.</p>
+    <div class="result-card__email-note">&#128231; Check your inbox at <strong>user@example.com</strong> for personalized next steps and recommendations.</div>
+    <span class="result-card__btn">&#8634; Retake Quiz</span>
+  </div>
+
+  <!-- AI Champion -->
+  <div class="result-card">
+    <span class="result-card__range-label">Score 23&ndash;29</span>
+    <span class="result-card__emoji">&#128640;</span>
+    <span class="result-card__badge" style="background:rgba(212,35,42,.1);border:1px solid rgba(212,35,42,.25);color:#d4232a">Your AI Profile</span>
+    <h2 class="result-card__name" style="color:#d4232a">AI Champion</h2>
+    <div class="result-card__score">
+      <span class="result-card__score-num">26</span>
+      <span class="result-card__score-max">/36</span>
+    </div>
+    <p class="result-card__desc">You&apos;ve got it figured out for yourself &mdash; now the challenge is bringing others along. You&apos;re ready to become the person in your team or organization who leads the way forward.</p>
+    <div class="result-card__email-note">&#128231; Check your inbox at <strong>user@example.com</strong> for personalized next steps and recommendations.</div>
+    <span class="result-card__btn">&#8634; Retake Quiz</span>
+  </div>
+
+  <!-- AI Leader -->
+  <div class="result-card">
+    <span class="result-card__range-label">Score 30&ndash;36</span>
+    <span class="result-card__emoji">&#128081;</span>
+    <span class="result-card__badge" style="background:rgba(212,35,42,.1);border:1px solid rgba(212,35,42,.25);color:#d4232a">Your AI Profile</span>
+    <h2 class="result-card__name" style="color:#d4232a">AI Leader</h2>
+    <div class="result-card__score">
+      <span class="result-card__score-num">33</span>
+      <span class="result-card__score-max">/36</span>
+    </div>
+    <p class="result-card__desc">You think in systems, not just tools. AI is already part of how you work &mdash; now it&apos;s about scale, strategy, and finding others who are operating at the same level as you.</p>
+    <div class="result-card__email-note">&#128231; Check your inbox at <strong>user@example.com</strong> for personalized next steps and recommendations.</div>
+    <span class="result-card__btn">&#8634; Retake Quiz</span>
+  </div>
+
+</div>
+
+<div class="preview-note">
+  <p class="preview-note__title">How it works</p>
+  <p class="preview-note__text">After the quiz, the user sees their profile immediately on screen (short version). A detailed email with personalized recommendations, next steps, and a CTA is sent to their inbox via Ecomail.</p>
+</div>
+
+</body>
+</html>

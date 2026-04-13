@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Readiness Quiz — Discover Your AI Profile | nowork.ai</title>
+<meta name="description" content="8 quick questions to find out exactly where you stand with AI — and what to do next. Discover your AI profile now.">
+<meta property="og:title" content="AI Readiness Quiz — Discover Your AI Profile">
+<meta property="og:description" content="8 quick questions to find out where you stand with AI — and what to do next.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nowork.ai/quiz/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --c-red:#d4232a;
+  --c-red-hover:#b81e24;
+  --c-red-light:rgba(212,35,42,.08);
+  --c-red-border:rgba(212,35,42,.2);
+  --c-black:#1a1a1a;
+  --c-dark:#2d2d2d;
+  --c-gray:#666;
+  --c-light-gray:#f5f5f5;
+  --c-border:#e8e8e8;
+  --c-white:#fff;
+  --font-sans:'Inter',system-ui,-apple-system,sans-serif;
+  --font-serif:'Lora',Georgia,serif;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-sans);
+  color:var(--c-black);
+  background:var(--c-light-gray);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+
+/* ── Quiz Layout ── */
+.quiz-page{
+  width:100%;
+  max-width:640px;
+  margin:0 auto;
+  position:relative;
+}
+.quiz-card{
+  background:var(--c-white);
+  border-radius:16px;
+  padding:48px 40px;
+  box-shadow:0 4px 24px rgba(0,0,0,.06),0 1px 4px rgba(0,0,0,.04);
+  text-align:center;
+  position:relative;
+}
+
+/* ── Animations ── */
+@keyframes quizFadeIn{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes quizFadeOut{
+  from{opacity:1;transform:translateY(0)}
+  to{opacity:0;transform:translateY(-12px)}
+}
+.quiz-enter{animation:quizFadeIn .4s ease-out both}
+.quiz-exit{animation:quizFadeOut .25s ease-in both}
+
+/* ── Badge ── */
+.quiz-badge{
+  display:inline-block;
+  background:var(--c-red);
+  color:var(--c-white);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:5px 16px;
+  border-radius:100px;
+  margin-bottom:24px;
+}
+
+/* ── Welcome Screen ── */
+.quiz-emoji{
+  display:block;
+  font-size:56px;
+  margin-bottom:20px;
+  line-height:1;
+}
+.quiz-title{
+  font-family:var(--font-sans);
+  font-size:clamp(28px,5vw,40px);
+  font-weight:800;
+  line-height:1.1;
+  letter-spacing:-.02em;
+  color:var(--c-black);
+  margin-bottom:16px;
+}
+.quiz-subtitle{
+  font-family:var(--font-serif);
+  font-size:clamp(16px,2vw,18px);
+  line-height:1.65;
+  color:var(--c-gray);
+  max-width:460px;
+  margin:0 auto 24px;
+}
+.quiz-meta{
+  font-size:14px;
+  color:var(--c-gray);
+  margin-bottom:32px;
+}
+
+/* ── Buttons ── */
+.quiz-btn{
+  display:inline-block;
+  background:var(--c-red);
+  color:var(--c-white);
+  font-family:var(--font-sans);
+  font-size:17px;
+  font-weight:700;
+  padding:16px 40px;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+  transition:background .2s,transform .15s;
+  text-decoration:none;
+}
+.quiz-btn:hover{background:var(--c-red-hover);transform:translateY(-1px)}
+.quiz-btn:active{transform:translateY(0)}
+.quiz-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+
+.quiz-btn--secondary{
+  background:transparent;
+  color:var(--c-gray);
+  font-size:15px;
+  font-weight:600;
+  padding:12px 28px;
+  border:2px solid var(--c-border);
+  margin-top:16px;
+}
+.quiz-btn--secondary:hover{
+  background:var(--c-light-gray);
+  color:var(--c-black);
+  transform:translateY(-1px);
+}
+
+/* ── Progress Bar ── */
+.quiz-progress{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+}
+.quiz-progress__text{
+  font-size:14px;
+  font-weight:600;
+  color:var(--c-dark);
+}
+.quiz-progress__total{
+  font-weight:400;
+  color:var(--c-gray);
+}
+.quiz-progress__badge{
+  font-size:12px;
+  font-weight:700;
+  color:var(--c-red);
+  background:var(--c-red-light);
+  border:1px solid var(--c-red-border);
+  padding:3px 10px;
+  border-radius:100px;
+}
+.quiz-progress__bar{
+  width:100%;
+  height:6px;
+  background:var(--c-light-gray);
+  border-radius:3px;
+  margin-bottom:32px;
+  overflow:hidden;
+}
+.quiz-progress__fill{
+  height:100%;
+  background:var(--c-red);
+  border-radius:3px;
+  transition:width .4s ease;
+}
+
+/* ── Question ── */
+.quiz-question{
+  font-family:var(--font-sans);
+  font-size:clamp(18px,3vw,22px);
+  font-weight:700;
+  line-height:1.35;
+  color:var(--c-black);
+  margin-bottom:28px;
+  text-align:left;
+}
+
+/* ── Options ── */
+.quiz-options{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.quiz-option{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  width:100%;
+  padding:16px 18px;
+  background:var(--c-white);
+  border:2px solid var(--c-border);
+  border-radius:12px;
+  cursor:pointer;
+  font-family:var(--font-sans);
+  font-size:15px;
+  line-height:1.45;
+  color:var(--c-dark);
+  text-align:left;
+  transition:border-color .2s,background .2s,transform .15s,opacity .3s;
+}
+.quiz-option:hover{
+  border-color:var(--c-red-border);
+  background:var(--c-red-light);
+  transform:translateY(-1px);
+}
+.quiz-option:active{transform:translateY(0)}
+.quiz-option[disabled]{cursor:default;transform:none}
+.quiz-option[disabled]:hover{border-color:var(--c-border);background:var(--c-white)}
+
+.quiz-option__letter{
+  flex:0 0 32px;
+  width:32px;
+  height:32px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--c-light-gray);
+  border-radius:8px;
+  font-weight:700;
+  font-size:14px;
+  color:var(--c-gray);
+  transition:background .2s,color .2s;
+}
+.quiz-option__text{flex:1}
+.quiz-option__check{
+  flex:0 0 24px;
+  width:24px;
+  height:24px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--c-red);
+  color:var(--c-white);
+  border-radius:50%;
+  font-size:14px;
+  font-weight:700;
+}
+
+.quiz-option--selected{
+  border-color:var(--c-red);
+  background:var(--c-red-light);
+}
+.quiz-option--selected .quiz-option__letter{
+  background:var(--c-red);
+  color:var(--c-white);
+}
+.quiz-option--dimmed{
+  opacity:.45;
+}
+
+/* ── Email Form ── */
+.quiz-email-form{
+  max-width:380px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.quiz-email-input{
+  width:100%;
+  padding:14px 18px;
+  font-size:16px;
+  font-family:var(--font-sans);
+  border:2px solid #ddd;
+  border-radius:8px;
+  transition:border-color .2s;
+  background:var(--c-white);
+  text-align:center;
+}
+.quiz-email-input:focus{outline:none;border-color:var(--c-red)}
+.quiz-email-input--error{border-color:var(--c-red)!important}
+.quiz-email-error{
+  font-size:13px;
+  color:var(--c-red);
+  margin-top:-6px;
+}
+.quiz-privacy{
+  font-size:13px;
+  color:var(--c-gray);
+  margin-top:4px;
+}
+
+/* ── Loading Spinner ── */
+.quiz-loading{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:20px;
+  padding:32px 0;
+}
+@keyframes quizSpin{to{transform:rotate(360deg)}}
+.quiz-spinner{
+  width:40px;
+  height:40px;
+  border:4px solid var(--c-light-gray);
+  border-top-color:var(--c-red);
+  border-radius:50%;
+  animation:quizSpin .8s linear infinite;
+}
+.quiz-loading__text{
+  font-size:16px;
+  color:var(--c-gray);
+  font-weight:500;
+}
+
+/* ── Result Screen ── */
+.quiz-result-emoji{
+  display:block;
+  font-size:64px;
+  margin-bottom:16px;
+  line-height:1;
+}
+.quiz-result-badge{
+  display:inline-block;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:5px 16px;
+  border-radius:100px;
+  margin-bottom:16px;
+}
+.quiz-result-name{
+  font-family:var(--font-sans);
+  font-size:clamp(28px,5vw,36px);
+  font-weight:800;
+  line-height:1.1;
+  letter-spacing:-.02em;
+  margin-bottom:16px;
+}
+.quiz-score{
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:2px;
+  margin-bottom:24px;
+}
+.quiz-score__number{
+  font-size:48px;
+  font-weight:800;
+  color:var(--c-black);
+  line-height:1;
+}
+.quiz-score__max{
+  font-size:20px;
+  font-weight:600;
+  color:var(--c-gray);
+}
+.quiz-result-desc{
+  font-family:var(--font-serif);
+  font-size:16px;
+  line-height:1.7;
+  color:var(--c-gray);
+  max-width:460px;
+  margin:0 auto 24px;
+}
+.quiz-result-email-note{
+  font-size:14px;
+  color:var(--c-dark);
+  background:var(--c-light-gray);
+  padding:14px 20px;
+  border-radius:10px;
+  margin-bottom:8px;
+}
+.quiz-result-email-note strong{color:var(--c-black)}
+
+/* ── Footer ── */
+.quiz-footer{
+  text-align:center;
+  padding:24px;
+  font-size:13px;
+  color:var(--c-gray);
+  margin-top:16px;
+}
+.quiz-footer a{color:var(--c-red);text-decoration:none}
+.quiz-footer a:hover{text-decoration:underline}
+
+/* ── Screen visibility ── */
+.quiz-screen{display:none}
+.quiz-screen--active{display:block}
+
+/* ── Responsive ── */
+@media(max-width:640px){
+  body{padding:16px}
+  .quiz-card{padding:32px 20px;border-radius:14px}
+  .quiz-option{padding:14px 14px;gap:10px}
+  .quiz-option__letter{flex:0 0 28px;width:28px;height:28px;font-size:12px;border-radius:6px}
+  .quiz-btn{padding:14px 32px;font-size:16px;width:100%}
+  .quiz-btn--secondary{width:auto}
+  .quiz-result-emoji{font-size:52px}
+  .quiz-score__number{font-size:40px}
+}
+</style>
+</head>
+<body>
+
+<div class="quiz-page">
+  <div class="quiz-card">
+
+    <!-- WELCOME -->
+    <div id="screen-welcome" class="quiz-screen quiz-screen--active quiz-enter">
+      <span class="quiz-badge">AI Readiness Quiz</span>
+      <span class="quiz-emoji">&#x1F916;</span>
+      <h1 class="quiz-title">Discover Your<br>AI Profile</h1>
+      <p class="quiz-subtitle">8 questions to find out exactly where you stand with AI &mdash; and what to do next.</p>
+      <p class="quiz-meta">&#9201; Takes about 2 minutes &nbsp;&middot;&nbsp; No right or wrong answers</p>
+      <button class="quiz-btn" onclick="startQuiz()">Start Quiz &rarr;</button>
+    </div>
+
+    <!-- QUESTION -->
+    <div id="screen-question" class="quiz-screen">
+      <div class="quiz-progress">
+        <span class="quiz-progress__text">
+          Question <span id="q-current">1</span>
+          <span class="quiz-progress__total">of <span id="q-total">8</span></span>
+        </span>
+        <span id="q-double" class="quiz-progress__badge" style="display:none">&#11088; Double points</span>
+      </div>
+      <div class="quiz-progress__bar">
+        <div id="q-bar" class="quiz-progress__fill" style="width:12.5%"></div>
+      </div>
+      <h2 id="q-text" class="quiz-question"></h2>
+      <div id="q-options" class="quiz-options"></div>
+    </div>
+
+    <!-- EMAIL -->
+    <div id="screen-email" class="quiz-screen">
+      <span class="quiz-badge">Almost there!</span>
+      <span class="quiz-emoji">&#10024;</span>
+      <h2 class="quiz-title" style="font-size:clamp(22px,4vw,30px)">We&apos;ve calculated<br>your AI profile!</h2>
+      <p class="quiz-subtitle">Enter your email and we&apos;ll send you your full results &mdash; including personalized next steps.</p>
+      <div class="quiz-email-form">
+        <input type="email" id="email-input" class="quiz-email-input" placeholder="your@email.com" autocomplete="email">
+        <p id="email-error" class="quiz-email-error" style="display:none"></p>
+        <button class="quiz-btn" id="email-btn" onclick="submitEmail()">Reveal My Profile &rarr;</button>
+        <p class="quiz-privacy">&#x1F512; No spam. We respect your inbox.</p>
+      </div>
+    </div>
+
+    <!-- SUBMITTING -->
+    <div id="screen-submitting" class="quiz-screen">
+      <div class="quiz-loading">
+        <div class="quiz-spinner"></div>
+        <p class="quiz-loading__text">Preparing your results&hellip;</p>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="screen-result" class="quiz-screen">
+      <span id="r-emoji" class="quiz-result-emoji"></span>
+      <span id="r-badge" class="quiz-result-badge">Your AI Profile</span>
+      <h2 id="r-name" class="quiz-result-name"></h2>
+      <div class="quiz-score">
+        <span id="r-score" class="quiz-score__number"></span>
+        <span class="quiz-score__max">/36</span>
+      </div>
+      <p id="r-desc" class="quiz-result-desc"></p>
+      <div id="r-email-note" class="quiz-result-email-note"></div>
+      <button class="quiz-btn--secondary quiz-btn" onclick="retakeQuiz()">&#8634; Retake Quiz</button>
+    </div>
+
+    <!-- ERROR -->
+    <div id="screen-error" class="quiz-screen">
+      <span class="quiz-emoji">&#9888;&#65039;</span>
+      <h2 class="quiz-title" style="font-size:clamp(20px,4vw,26px)">Something went wrong</h2>
+      <p class="quiz-subtitle">We couldn&apos;t save your results. Please try again.</p>
+      <button class="quiz-btn" onclick="showScreen('email')">Try Again</button>
+    </div>
+
+  </div>
+
+  <footer class="quiz-footer">
+    <p>&copy; 2026 <a href="https://nowork.ai">nowork.ai</a> &middot; All rights reserved.</p>
+  </footer>
+</div>
+
+<script>
+/* ================================================================
+   CONFIGURATION — Update these before going live
+   ================================================================ */
+var QUIZ_WEBHOOK_URL = ''; // Make.com webhook or custom endpoint
+var ECO_API = 'https://api2.ecomailapp.cz';
+var ECO_KEY = ''; // Ecomail API key
+var ECO_LIST_ID = 0; // Ecomail list ID for quiz leads
+var ECO_TAG = 'quiz_ai_readiness';
+
+/* ================================================================
+   QUIZ DATA
+   ================================================================ */
+var QUESTIONS = [
+  {
+    text: "It\u2019s Monday morning. You have a report to prepare that normally takes you half a day. What do you do?",
+    options: [
+      "I sit down and do it the way I always have.",
+      "I try throwing the structure into ChatGPT and see what comes out.",
+      "I open a saved prompt, fill in the data, and I\u2019m done within an hour.",
+      "AI prepares the report from a template \u2014 I just approve and send."
+    ],
+    doubleWeight: false
+  },
+  {
+    text: "Your manager says they want the whole team to start using AI. What\u2019s your first reaction?",
+    options: [
+      "Slightly nervous \u2014 I\u2019m not sure how to help others when I\u2019m still figuring it out myself.",
+      "I have a few tips, but I\u2019m not confident they\u2019re enough.",
+      "Great \u2014 I have things to show and I know where to start.",
+      "I\u2019ve been waiting for this \u2014 I already have a plan ready."
+    ],
+    doubleWeight: false
+  },
+  {
+    text: "A friend tells you AI wrote an entire article for them and they couldn\u2019t tell the difference. How do you respond?",
+    options: [
+      "Interesting \u2014 maybe I\u2019ll try that someday too.",
+      "I know what they mean \u2014 but my results aren\u2019t that good.",
+      "Makes sense \u2014 it really comes down to context and what you adjust afterwards.",
+      "Absolutely \u2014 I\u2019m already beyond that, writing entire content series systematically."
+    ],
+    doubleWeight: false
+  },
+  {
+    text: "When you hear the word \u201Cprompt\u201D, what comes to mind?",
+    options: [
+      "A term I keep seeing on LinkedIn but don\u2019t fully understand.",
+      "A message I type into ChatGPT \u2014 though I\u2019m not sure how to write it well.",
+      "A tool I refine to get consistent results.",
+      "The foundation of my system \u2014 I have dozens saved for different situations."
+    ],
+    doubleWeight: false
+  },
+  {
+    text: "What would help you the most right now?",
+    options: [
+      "Knowing where to even begin.",
+      "Understanding why it sometimes works and sometimes doesn\u2019t.",
+      "Getting others on board and showing them what I can do.",
+      "Finding people who are solving the same challenges at my level."
+    ],
+    doubleWeight: false
+  },
+  {
+    text: "How do you describe AI to people who don\u2019t use it?",
+    options: [
+      "I can\u2019t say much \u2014 I don\u2019t know enough myself.",
+      "I tell them it\u2019s interesting, but that results can be unpredictable.",
+      "I show them a specific example from my own work and let them try it.",
+      "I have a clear approach \u2014 I know exactly how to take someone from zero to their first results."
+    ],
+    doubleWeight: false
+  },
+  {
+    text: "You come across an interesting new AI tool. What do you do?",
+    options: [
+      "I read the article about it but don\u2019t try it.",
+      "I give it a go but usually give up pretty quickly.",
+      "I test it on a specific task and decide whether to add it to my workflow.",
+      "I quickly assess whether it fits into my system and roll it out."
+    ],
+    doubleWeight: false
+  },
+  {
+    text: "What holds you back the most when it comes to AI?",
+    options: [
+      "I don\u2019t know where to start.",
+      "The results are unpredictable \u2014 it takes more time than it saves.",
+      "I want to go further, but I keep running into resistance from those around me.",
+      "I\u2019m looking for a way to scale it and approach it more strategically."
+    ],
+    doubleWeight: true
+  }
+];
+
+var PROFILES = {
+  curious: {
+    emoji: "\uD83C\uDF31",
+    name: "AI Curious",
+    range: "9\u201315",
+    description: "You\u2019re at the starting line \u2014 and that\u2019s completely fine. The most important step is the first one, and you\u2019re already here. We\u2019ll show you exactly where to begin, what tools to try first, and how to build a habit that actually sticks.",
+    color: "#1a1a1a"
+  },
+  explorer: {
+    emoji: "\uD83D\uDD0D",
+    name: "AI Explorer",
+    range: "16\u201322",
+    description: "You\u2019ve taken the first steps, but the results feel unpredictable. That\u2019s not a you problem \u2014 it\u2019s a system problem. With the right framework and real-world examples, you\u2019ll start getting consistent results that actually save you time.",
+    color: "#1a1a1a"
+  },
+  champion: {
+    emoji: "\uD83D\uDE80",
+    name: "AI Champion",
+    range: "23\u201329",
+    description: "You\u2019ve got it figured out for yourself \u2014 now the challenge is bringing others along. You\u2019re ready to become the person in your team or organization who leads the way forward.",
+    color: "#d4232a"
+  },
+  leader: {
+    emoji: "\uD83D\uDC51",
+    name: "AI Leader",
+    range: "30\u201336",
+    description: "You think in systems, not just tools. AI is already part of how you work \u2014 now it\u2019s about scale, strategy, and finding others who are operating at the same level as you.",
+    color: "#d4232a"
+  }
+};
+
+/* ================================================================
+   STATE
+   ================================================================ */
+var state = {
+  questionIndex: 0,
+  answers: [],
+  selectedAnswer: null,
+  email: '',
+  score: 0,
+  profile: null
+};
+
+/* ================================================================
+   SCORING
+   ================================================================ */
+function calculateScore(answers) {
+  return answers.reduce(function(total, answer, index) {
+    var points = answer + 1;
+    var weight = QUESTIONS[index].doubleWeight ? 2 : 1;
+    return total + points * weight;
+  }, 0);
+}
+
+function getProfile(score) {
+  if (score <= 15) return PROFILES.curious;
+  if (score <= 22) return PROFILES.explorer;
+  if (score <= 29) return PROFILES.champion;
+  return PROFILES.leader;
+}
+
+/* ================================================================
+   SCREEN MANAGEMENT
+   ================================================================ */
+function showScreen(id) {
+  var screens = document.querySelectorAll('.quiz-screen');
+  for (var i = 0; i < screens.length; i++) {
+    screens[i].classList.remove('quiz-screen--active', 'quiz-enter', 'quiz-exit');
+  }
+  var target = document.getElementById('screen-' + id);
+  target.classList.add('quiz-screen--active', 'quiz-enter');
+}
+
+/* ================================================================
+   QUIZ FLOW
+   ================================================================ */
+function startQuiz() {
+  state.questionIndex = 0;
+  state.answers = [];
+  state.selectedAnswer = null;
+  renderQuestion();
+  showScreen('question');
+}
+
+function renderQuestion() {
+  var q = QUESTIONS[state.questionIndex];
+  var total = QUESTIONS.length;
+
+  document.getElementById('q-current').textContent = state.questionIndex + 1;
+  document.getElementById('q-total').textContent = total;
+  document.getElementById('q-bar').style.width = ((state.questionIndex + 1) / total * 100) + '%';
+  document.getElementById('q-text').textContent = q.text;
+
+  var doubleBadge = document.getElementById('q-double');
+  doubleBadge.style.display = q.doubleWeight ? 'inline-block' : 'none';
+
+  var optionsEl = document.getElementById('q-options');
+  optionsEl.innerHTML = '';
+
+  for (var i = 0; i < q.options.length; i++) {
+    var btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.setAttribute('data-index', i);
+    btn.innerHTML =
+      '<span class="quiz-option__letter">' + String.fromCharCode(65 + i) + '</span>' +
+      '<span class="quiz-option__text">' + escapeHtml(q.options[i]) + '</span>';
+    btn.addEventListener('click', handleOptionClick);
+    optionsEl.appendChild(btn);
+  }
+}
+
+function handleOptionClick(e) {
+  var btn = e.currentTarget;
+  var index = parseInt(btn.getAttribute('data-index'), 10);
+
+  if (state.selectedAnswer !== null) return;
+  state.selectedAnswer = index;
+
+  var allBtns = document.querySelectorAll('.quiz-option');
+  for (var i = 0; i < allBtns.length; i++) {
+    allBtns[i].disabled = true;
+    if (i === index) {
+      allBtns[i].classList.add('quiz-option--selected');
+      var checkmark = document.createElement('span');
+      checkmark.className = 'quiz-option__check';
+      checkmark.textContent = '\u2713';
+      allBtns[i].appendChild(checkmark);
+    } else {
+      allBtns[i].classList.add('quiz-option--dimmed');
+    }
+  }
+
+  setTimeout(function() {
+    state.answers.push(index);
+    state.selectedAnswer = null;
+
+    if (state.questionIndex < QUESTIONS.length - 1) {
+      state.questionIndex++;
+      renderQuestion();
+      var questionScreen = document.getElementById('screen-question');
+      questionScreen.classList.remove('quiz-enter');
+      void questionScreen.offsetWidth;
+      questionScreen.classList.add('quiz-enter');
+    } else {
+      showScreen('email');
+      var emailInput = document.getElementById('email-input');
+      emailInput.value = '';
+      setTimeout(function() { emailInput.focus(); }, 400);
+    }
+  }, 550);
+}
+
+/* ================================================================
+   EMAIL SUBMISSION
+   ================================================================ */
+function submitEmail() {
+  var emailInput = document.getElementById('email-input');
+  var errorEl = document.getElementById('email-error');
+  var email = emailInput.value.trim();
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    errorEl.textContent = 'Please enter a valid email address.';
+    errorEl.style.display = 'block';
+    emailInput.classList.add('quiz-email-input--error');
+    return;
+  }
+
+  errorEl.style.display = 'none';
+  emailInput.classList.remove('quiz-email-input--error');
+  state.email = email;
+
+  var finalScore = calculateScore(state.answers);
+  var finalProfile = getProfile(finalScore);
+  state.score = finalScore;
+  state.profile = finalProfile;
+
+  showScreen('submitting');
+
+  submitToBackend(email, finalScore, finalProfile)
+    .then(function() {
+      renderResult();
+      showScreen('result');
+    })
+    .catch(function(err) {
+      console.error('[Quiz] Submission error:', err);
+      renderResult();
+      showScreen('result');
+    });
+}
+
+function renderResult() {
+  var p = state.profile;
+
+  document.getElementById('r-emoji').textContent = p.emoji;
+
+  var badge = document.getElementById('r-badge');
+  var badgeBorderColor = p.color === '#d4232a' ? 'rgba(212,35,42,.25)' : 'rgba(26,26,26,.15)';
+  badge.style.background = p.color === '#d4232a' ? 'rgba(212,35,42,.1)' : 'rgba(26,26,26,.08)';
+  badge.style.border = '1px solid ' + badgeBorderColor;
+  badge.style.color = p.color;
+
+  var nameEl = document.getElementById('r-name');
+  nameEl.textContent = p.name;
+  nameEl.style.color = p.color;
+
+  document.getElementById('r-score').textContent = state.score;
+  document.getElementById('r-desc').textContent = p.description;
+  document.getElementById('r-email-note').innerHTML =
+    '\uD83D\uDCE7 Check your inbox at <strong>' + escapeHtml(state.email) + '</strong> for personalized next steps and recommendations.';
+}
+
+/* ================================================================
+   BACKEND INTEGRATION
+   ================================================================ */
+function submitToBackend(email, score, profile) {
+  var payload = {
+    email: email,
+    score: score,
+    profile: profile.name,
+    profileDescription: profile.description,
+    profileEmoji: profile.emoji,
+    answers: state.answers
+  };
+
+  var promises = [];
+
+  if (QUIZ_WEBHOOK_URL) {
+    promises.push(
+      fetch(QUIZ_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+    );
+  }
+
+  if (ECO_KEY && ECO_LIST_ID) {
+    promises.push(
+      fetch(ECO_API + '/lists/' + ECO_LIST_ID + '/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'key': ECO_KEY },
+        body: JSON.stringify({
+          subscriber_data: {
+            email: email,
+            custom_fields: {
+              quiz_score: String(score),
+              quiz_profile: profile.name
+            },
+            tags: [ECO_TAG, 'quiz_' + profile.name.toLowerCase().replace(/\s+/g, '_')]
+          },
+          update_existing: true,
+          trigger_autoresponders: true,
+          resubscribe: true
+        })
+      })
+    );
+  }
+
+  if (promises.length === 0) {
+    return new Promise(function(resolve) { setTimeout(resolve, 800); });
+  }
+
+  return Promise.allSettled
+    ? Promise.allSettled(promises).then(function() {})
+    : Promise.all(promises.map(function(p) {
+        return p.then(function(v) { return v; }, function() { return null; });
+      }));
+}
+
+/* ================================================================
+   RETAKE
+   ================================================================ */
+function retakeQuiz() {
+  state.questionIndex = 0;
+  state.answers = [];
+  state.selectedAnswer = null;
+  state.email = '';
+  state.score = 0;
+  state.profile = null;
+  showScreen('welcome');
+}
+
+/* ================================================================
+   UTILITIES
+   ================================================================ */
+function escapeHtml(str) {
+  var div = document.createElement('div');
+  div.appendChild(document.createTextNode(str));
+  return div.innerHTML;
+}
+
+/* Enter key on email input */
+document.getElementById('email-input').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') submitEmail();
+});
+</script>
+
+</body>
+</html>
